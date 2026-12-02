@@ -1,0 +1,22 @@
+{
+  "nom_site": "Aude-Albane MARC-MARTIN",
+  "slogan": "Props maker. Costumes. 3D Sculpt and modeling",
+  "logo": "",
+  "police_nom": "",
+  "couleur_fond": "#e9dfd3",
+  "couleur_colonne": "#f6f1e9",
+  "couleur_texte": "#33291f",
+  "couleur_accent": "#a2543f",
+  "menu": [
+    { "libelle": "About", "page": "about" },
+    { "libelle": "Portfolio", "page": "portfolio" },
+    { "libelle": "Costume", "page": "costume" },
+    { "libelle": "Hubcaps", "page": "hubcaps" },
+    { "libelle": "Miscellaneous", "page": "miscellaneous" },
+    { "libelle": "Contact", "page": "contact" }
+  ],
+  "reseaux": [],
+  "email": "",
+  "formulaire_url": "",
+  "copyright": "Aude-Albane Marc-Martin © 2026"
+}

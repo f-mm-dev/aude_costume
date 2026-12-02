@@ -1,0 +1,146 @@
+# Configuration de l'espace d'administration (Sveltia CMS).
+# Chaque "file" ci-dessous = un écran de l'admin = un fichier de content/.
+
+backend:
+  name: github
+  repo: f-mm-dev/aude_costume
+  branch: main
+  auth_methods: [token]
+
+app_title: Administration du site
+
+# Les photos envoyées depuis l'admin arrivent ici
+media_folder: images/uploads
+public_folder: /images/uploads
+
+# Les photos sont automatiquement allégées à l'envoi (une photo de téléphone de 6 Mo ≈ 300 Ko)
+media_libraries:
+  all:
+    slugify_filename: true
+    transformations:
+      raster_image:
+        format: webp
+        quality: 82
+        width: 1800
+        height: 1800
+
+collections:
+  - name: site
+    label: Pages du site
+    icon: web
+    files:
+      # Les 4 galeries (Portfolio, Costume, Hubcaps, Miscellaneous) ont les mêmes champs,
+      # définis une seule fois ici (&galerie) et réutilisés en dessous (*galerie).
+      - name: portfolio
+        label: "Portfolio (page d'accueil)"
+        file: content/portfolio.json
+        fields: &galerie
+          - { name: titre, label: Titre de la page, widget: string }
+          - { name: introduction, label: "Texte d'introduction", widget: markdown, required: false, buttons: [bold, italic, link], editor_components: [],
+              hint: "Facultatif. Affiché au-dessus des images." }
+          - name: mise_en_page
+            label: Mise en page
+            widget: select
+            default: mosaique
+            options:
+              - { label: "Mosaïque (les images gardent leur format)", value: mosaique }
+              - { label: "Grille carrée (images recadrées en carré)", value: grille }
+          - name: projets
+            label: Projets
+            label_singular: projet
+            widget: list
+            add_to_top: true
+            collapsed: true
+            summary: "{{titre}} — {{sous_titre}}"
+            hint: "L'ordre de cette liste est l'ordre d'affichage sur le site. Glissez un projet pour le déplacer."
+            fields:
+              - { name: titre, label: Titre, widget: string }
+              - { name: sous_titre, label: Sous-titre, widget: string, required: false, hint: "Ex. Halloween Costume 2025" }
+              - { name: photo, label: "Photo principale (vignette)", widget: image }
+              - { name: photos, label: Autres photos du projet fini, widget: image, multiple: true, required: false,
+                  hint: "Si le projet a plusieurs photos, elles s'affichent toutes ensemble comme un petit article." }
+              - { name: photos_fabrication, label: Photos de fabrication, widget: image, multiple: true, required: false,
+                  hint: "Facultatif. Croquis, modèles 3D, étapes de l'atelier : affichées après les photos du projet fini, sous « In the workshop »." }
+              - { name: texte, label: Texte, widget: markdown, required: false,
+                  buttons: [bold, italic, link, heading-three, quote, bulleted-list, numbered-list], editor_components: [] }
+      - { name: costume, label: Costume, file: content/costume.json, fields: *galerie }
+      - { name: hubcaps, label: Hubcaps, file: content/hubcaps.json, fields: *galerie }
+      - { name: miscellaneous, label: Miscellaneous, file: content/miscellaneous.json, fields: *galerie }
+
+      - name: about
+        label: About
+        file: content/about.json
+        fields:
+          - { name: titre, label: Titre, widget: string, default: About }
+          - { name: texte, label: Texte, widget: markdown,
+              buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [] }
+          - { name: photos, label: Photos, widget: image, multiple: true, required: false }
+
+      - name: contact
+        label: Contact
+        file: content/contact.json
+        fields:
+          - { name: titre, label: Titre, widget: string, default: Contact }
+          - { name: texte, label: Texte d'accroche, widget: markdown, required: false, buttons: [bold, italic, link], editor_components: [],
+              hint: "L'e-mail, les réseaux sociaux et le formulaire se règlent dans « Réglages du site »." }
+          - { name: message_envoye, label: Message affiché après l'envoi du formulaire, widget: string, default: "Thank you! Your message has been sent." }
+
+  - name: reglages
+    label: Réglages
+    icon: settings
+    files:
+      - name: reglages
+        label: Réglages du site
+        file: content/reglages.json
+        fields:
+          - { name: nom_site, label: Nom affiché en haut de la colonne, widget: string }
+          - { name: slogan, label: Phrase sous le nom, widget: string, required: false }
+          - { name: logo, label: Logo illustré, widget: image, required: false, hint: "Facultatif. S'il est rempli, il remplace le nom en haut de la colonne." }
+          - { name: police_nom, label: Police du nom (fichier Sifonn), widget: file, required: false,
+              hint: "Fichier .woff2, .woff, .otf ou .ttf de la police Sifonn. Sans fichier, le nom s'affiche en Questrial comme le reste du site." }
+          - { name: couleur_fond, label: Couleur du fond, widget: color, default: "#e9dfd3" }
+          - { name: couleur_colonne, label: Couleur de la colonne, widget: color, default: "#f6f1e9" }
+          - { name: couleur_texte, label: Couleur du texte, widget: color, default: "#33291f" }
+          - { name: couleur_accent, label: "Couleur d'accent (liens et boutons)", widget: color, default: "#a2543f" }
+          - name: menu
+            label: Menu
+            label_singular: entrée
+            widget: list
+            summary: "{{libelle}}"
+            hint: "Glissez pour changer l'ordre, modifiez le texte pour renommer une catégorie."
+            fields:
+              - { name: libelle, label: Texte affiché, widget: string }
+              - name: page
+                label: Page
+                widget: select
+                options:
+                  - { label: About, value: about }
+                  - { label: Portfolio, value: portfolio }
+                  - { label: Costume, value: costume }
+                  - { label: Hubcaps, value: hubcaps }
+                  - { label: Miscellaneous, value: miscellaneous }
+                  - { label: Contact, value: contact }
+          - name: reseaux
+            label: Réseaux sociaux
+            label_singular: réseau
+            widget: list
+            required: false
+            summary: "{{reseau}} — {{url}}"
+            fields:
+              - name: reseau
+                label: Réseau
+                widget: select
+                options:
+                  - { label: Instagram, value: instagram }
+                  - { label: Facebook, value: facebook }
+                  - { label: TikTok, value: tiktok }
+                  - { label: YouTube, value: youtube }
+                  - { label: Etsy, value: etsy }
+                  - { label: LinkedIn, value: linkedin }
+                  - { label: ArtStation, value: artstation }
+                  - { label: Autre lien, value: lien }
+              - { name: url, label: Adresse complète (https://…), widget: string }
+          - { name: email, label: Adresse e-mail de contact, widget: string, required: false }
+          - { name: formulaire_url, label: Adresse du service de formulaire, widget: string, required: false,
+              hint: "Ex. https://formspree.io/f/xxxxxxx. Sans cette adresse, le formulaire ouvre la messagerie du visiteur." }
+          - { name: copyright, label: Mention en bas de la colonne, widget: string, required: false }

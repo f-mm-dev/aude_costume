@@ -1,0 +1,79 @@
+{
+  "titre": "Miscellaneous",
+  "introduction": "",
+  "mise_en_page": "mosaique",
+  "projets": [
+    {
+      "titre": "Radioactive Centipede",
+      "sous_titre": "DnD Monster 2025",
+      "photo": "/images/uploads/misc-centipede-01.webp",
+      "photos": [
+        "/images/uploads/misc-centipede-02.webp",
+        "/images/uploads/misc-centipede-03.webp",
+        "/images/uploads/misc-centipede-04.webp",
+        "/images/uploads/misc-centipede-05.webp",
+        "/images/uploads/misc-centipede-06.webp",
+        "/images/uploads/misc-centipede-07.webp",
+        "/images/uploads/misc-centipede-08.webp",
+        "/images/uploads/misc-centipede-09.webp",
+        "/images/uploads/misc-centipede-10.webp",
+        "/images/uploads/misc-centipede-11.webp",
+        "/images/uploads/misc-centipede-12.webp",
+        "/images/uploads/misc-centipede-13.webp",
+        "/images/uploads/misc-centipede-14.webp",
+        "/images/uploads/misc-centipede-15.webp",
+        "/images/uploads/misc-centipede-16.webp",
+        "/images/uploads/misc-centipede-17.webp",
+        "/images/uploads/misc-centipede-18.webp",
+        "/images/uploads/misc-centipede-19.webp",
+        "/images/uploads/misc-centipede-20.webp"
+      ],
+      "texte": ""
+    },
+    {
+      "titre": "Pumpkins Crochet",
+      "sous_titre": "Fall 2023",
+      "photo": "/images/uploads/misc-pumpkins-01.webp",
+      "photos": [
+        "/images/uploads/misc-pumpkins-02.webp",
+        "/images/uploads/misc-pumpkins-03.webp",
+        "/images/uploads/misc-pumpkins-04.webp",
+        "/images/uploads/misc-pumpkins-05.webp"
+      ],
+      "texte": ""
+    },
+    {
+      "titre": "Cat Cabinet",
+      "sous_titre": "Woodworking 2026",
+      "photo": "/images/uploads/misc-cat-cabinet-01.webp",
+      "photos": [
+        "/images/uploads/misc-cat-cabinet-02.webp",
+        "/images/uploads/misc-cat-cabinet-03.webp",
+        "/images/uploads/misc-cat-cabinet-04.webp",
+        "/images/uploads/misc-cat-cabinet-05.webp",
+        "/images/uploads/misc-cat-cabinet-06.webp",
+        "/images/uploads/misc-cat-cabinet-07.webp"
+      ],
+      "texte": ""
+    },
+    {
+      "titre": "Sofa Shelf",
+      "sous_titre": "Woodworking 2025",
+      "photo": "/images/uploads/misc-sofa-shelf-01.webp",
+      "photos": [
+        "/images/uploads/misc-sofa-shelf-02.webp",
+        "/images/uploads/misc-sofa-shelf-03.webp"
+      ],
+      "texte": ""
+    },
+    {
+      "titre": "Corner Shelf",
+      "sous_titre": "Woodworking 2025",
+      "photo": "/images/uploads/misc-corner-shelf-01.webp",
+      "photos": [
+        "/images/uploads/misc-corner-shelf-02.webp"
+      ],
+      "texte": ""
+    }
+  ]
+}
