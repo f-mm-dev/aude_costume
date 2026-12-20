@@ -112,7 +112,7 @@
     artstation: lettres('A'),
     lien: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   };
-  const LIBELLES = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube', email: 'Email', pdf: 'Portfolio (PDF)', etsy: 'Etsy', linkedin: 'LinkedIn', artstation: 'ArtStation', lien: 'Link' };
+  const LIBELLES = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube', email: 'Email', pdf: 'Download my portfolio (PDF)', etsy: 'Etsy', linkedin: 'LinkedIn', artstation: 'ArtStation', lien: 'Link' };
 
   // Round badge with the logo cut out of it: the colour behind the badge shows through the logo.
   let nbMasques = 0;
@@ -134,8 +134,9 @@
     if (!liens.length) return '';
     return `<ul class="reseaux">${liens
       .map((l) => {
-        const nouvelOnglet = l.nom === 'pdf' || /^https?:/i.test(l.url);
-        return `<li><a class="reseau" href="${esc(l.url)}" aria-label="${esc(LIBELLES[l.nom])}" title="${esc(LIBELLES[l.nom])}"${nouvelOnglet ? ' target="_blank" rel="noopener"' : ''}>${pastille(l.nom)}</a></li>`;
+        const telechargement = l.nom === 'pdf' ? ` download="${esc(nomFichier(l.url))}"` : '';
+        const nouvelOnglet = !telechargement && /^https?:/i.test(l.url);
+        return `<li><a class="reseau" href="${esc(l.url)}" aria-label="${esc(LIBELLES[l.nom])}" title="${esc(LIBELLES[l.nom])}"${telechargement}${nouvelOnglet ? ' target="_blank" rel="noopener"' : ''}>${pastille(l.nom)}</a></li>`;
       })
       .join('')}</ul>`;
   };
@@ -144,9 +145,13 @@
 
   const afficherColonne = (r) => {
     const menu = (r.menu && r.menu.length ? r.menu : MENU_DEFAUT).filter((e) => FICHIERS[e.page]);
-    // One of the drawings, picked at random on each page.
-    const dessins = [...(r.dessins || []), r.logo].filter(Boolean);
-    const dessin = dessins[Math.floor(Math.random() * dessins.length)];
+    // One of the drawings, picked at random on each page, never the one shown just before.
+    const dessins = [...new Set([...(r.dessins || []), r.logo].filter(Boolean))];
+    let precedent = null;
+    try { precedent = localStorage.getItem('dessin'); } catch (e) { /* storage blocked */ }
+    const choix = dessins.length > 1 ? dessins.filter((d) => d !== precedent) : dessins;
+    const dessin = choix[Math.floor(Math.random() * choix.length)];
+    try { if (dessin) localStorage.setItem('dessin', dessin); } catch (e) { /* storage blocked */ }
     const lignes = String(r.nom_site || '').trim().split(/\s+/);
     $('#colonne').innerHTML = `
       <div class="colonne__tete">
@@ -165,6 +170,7 @@
         ${menu.map((e) => `<a href="${FICHIERS[e.page]}"${e.page === page ? ' aria-current="page"' : ''}>${esc(e.libelle)}</a>`).join('')}
       </nav>
       ${liensReseaux(r)}
+      <div id="intro-colonne" class="colonne__intro texte" hidden></div>
       <div id="contexte" class="colonne__contexte"></div>
       <p class="copyright">${esc(r.copyright || '')}</p>`;
 
@@ -199,10 +205,10 @@
       meta.content = `${r.nom_site} — ${r.slogan}`;
       document.head.append(meta);
     }
-    // Font of the name (Sifonn): the file is uploaded from the admin. Everything else is Questrial.
+    // Font of the name: Bowlby One SC, unless another font file is uploaded from the admin. Everything else is Questrial.
     if (r.police_nom && window.FontFace) {
       try {
-        const police = new FontFace('Sifonn', `url("${media(r.police_nom)}")`);
+        const police = new FontFace('Police du nom', `url("${media(r.police_nom)}")`);
         document.fonts.add(await police.load());
       } catch (erreur) {
         console.warn('The font of the name could not be loaded', erreur);
@@ -252,8 +258,14 @@
     const contenu = $('#contenu');
     contenu.innerHTML = `
       <h1 class="sr">${esc(g.titre)}</h1>
-      ${g.introduction ? `<div class="texte introduction">${md(g.introduction)}</div>` : ''}
+      ${g.introduction ? `<div class="texte introduction${simple ? ' introduction--colonne' : ''}">${md(g.introduction)}</div>` : ''}
       ${projets.length ? `<div class="mosaique${carree ? ' mosaique--carree' : ''}"></div>` : '<p class="vide">Nothing here yet.</p>'}`;
+    // Portfolio, Hubcaps: the introduction sits in the column, above the details of the photo (under the banner on a phone).
+    const introColonne = $('#intro-colonne');
+    if (simple && g.introduction && introColonne) {
+      introColonne.innerHTML = md(g.introduction);
+      introColonne.hidden = false;
+    }
     if (!projets.length) return;
 
     const tuiles = projets.map((p, i) => {
@@ -353,7 +365,19 @@
     };
     const boutonVignette = (s, j) => {
       const r = proportion(s);
-      return `<button type="button" data-k="${j}" aria-label="Photo ${j + 1}"><img src="${esc(vignette(s))}" alt="" loading="lazy"${r ? ` style="aspect-ratio:${r.toFixed(4)}"` : ''}></button>`;
+      return `<button type="button" data-k="${j}" aria-label="Photo ${j + 1}" style="order:${j}"><img src="${esc(vignette(s))}" alt="" loading="lazy"${r ? ` style="aspect-ratio:${r.toFixed(4)}"` : ''}></button>`;
+    };
+
+    // Two staggered stacks (photos of different shapes), each photo going to the shorter stack.
+    const listeVignettes = (sources, depart) => {
+      const piles = [[], []];
+      const hauteurs = [0, 0];
+      sources.forEach((s, j) => {
+        const c = hauteurs[0] <= hauteurs[1] + 0.01 ? 0 : 1;
+        piles[c].push(boutonVignette(s, j + depart));
+        hauteurs[c] += 1 / (proportion(s) || 1) + 0.06;
+      });
+      return `<div class="article__liste">${piles.map((pile) => `<div class="article__pile">${pile.join('')}</div>`).join('')}</div>`;
     };
 
     // Details shown at the bottom of the column (and under the photo on a phone).
@@ -405,9 +429,9 @@
             <p class="article__compteur"></p>
             ${autres(pi)}`;
           const fabrication = p.images.slice(p.nbFinales);
-          zoneVignettes.innerHTML = `<div class="article__liste">${p.images.slice(0, p.nbFinales).map(boutonVignette).join('')}</div>${
+          zoneVignettes.innerHTML = `${listeVignettes(p.images.slice(0, p.nbFinales), 0)}${
             fabrication.length
-              ? `<h3 class="article__section">In the workshop</h3><div class="article__liste">${fabrication.map((s, j) => boutonVignette(s, j + p.nbFinales)).join('')}</div>`
+              ? `<h3 class="article__section">In the workshop</h3>${listeVignettes(fabrication, p.nbFinales)}`
               : ''
           }`;
           zoneTexte.scrollTop = 0;
