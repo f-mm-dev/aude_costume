@@ -82,8 +82,7 @@ collections:
         fields:
           - { name: titre, label: Titre, widget: string, default: Contact }
           - { name: texte, label: Texte d'accroche, widget: markdown, required: false, buttons: [bold, italic, link], editor_components: [],
-              hint: "L'e-mail, les réseaux sociaux et le formulaire se règlent dans « Réglages du site »." }
-          - { name: message_envoye, label: Message affiché après l'envoi du formulaire, widget: string, default: "Thank you! Your message has been sent." }
+              hint: "L'e-mail et les réseaux sociaux se règlent dans « Réglages du site »." }
 
   - name: reglages
     label: Réglages
@@ -93,15 +92,17 @@ collections:
         label: Réglages du site
         file: content/reglages.json
         fields:
-          - { name: nom_site, label: Nom affiché en haut de la colonne, widget: string }
-          - { name: slogan, label: Phrase sous le nom, widget: string, required: false }
-          - { name: logo, label: Logo illustré, widget: image, required: false, hint: "Facultatif. S'il est rempli, il remplace le nom en haut de la colonne." }
+          - { name: nom_site, label: Nom affiché en haut de la colonne, widget: string, hint: "Chaque mot va sur sa propre ligne." }
+          - { name: slogan, label: Métier (sous le nom), widget: string, required: false, hint: "Ex. Prop & Costume Maker | 3D Artist" }
+          - { name: pseudo, label: Pseudo (sous le métier), widget: string, required: false, hint: "Ex. @Audyssey_Craft" }
+          - { name: dessins, label: Dessins à côté du nom, widget: image, multiple: true, required: false,
+              hint: "Un de ces dessins est tiré au hasard à chaque page. Images détourées (fond transparent, .webp ou .png)." }
           - { name: police_nom, label: Police du nom (fichier Sifonn), widget: file, required: false,
               hint: "Fichier .woff2, .woff, .otf ou .ttf de la police Sifonn. Sans fichier, le nom s'affiche en Questrial comme le reste du site." }
-          - { name: couleur_fond, label: Couleur du fond, widget: color, default: "#e9dfd3" }
-          - { name: couleur_colonne, label: Couleur de la colonne, widget: color, default: "#f6f1e9" }
-          - { name: couleur_texte, label: Couleur du texte, widget: color, default: "#33291f" }
-          - { name: couleur_accent, label: "Couleur d'accent (liens et boutons)", widget: color, default: "#a2543f" }
+          - { name: couleur_fond, label: Couleur du fond, widget: color, default: "#ffffff" }
+          - { name: couleur_colonne, label: Couleur de la colonne, widget: color, default: "#ffffff" }
+          - { name: couleur_texte, label: Couleur du texte, widget: color, default: "#3f3747" }
+          - { name: couleur_accent, label: "Couleur d'accent (catégorie active, liens, boutons)", widget: color, default: "#a3245e" }
           - name: menu
             label: Menu
             label_singular: entrée
@@ -132,6 +133,7 @@ collections:
                 widget: select
                 options:
                   - { label: Instagram, value: instagram }
+                  - { label: E-mail, value: email }
                   - { label: Facebook, value: facebook }
                   - { label: TikTok, value: tiktok }
                   - { label: YouTube, value: youtube }
@@ -139,8 +141,8 @@ collections:
                   - { label: LinkedIn, value: linkedin }
                   - { label: ArtStation, value: artstation }
                   - { label: Autre lien, value: lien }
-              - { name: url, label: Adresse complète (https://…), widget: string }
-          - { name: email, label: Adresse e-mail de contact, widget: string, required: false }
-          - { name: formulaire_url, label: Adresse du service de formulaire, widget: string, required: false,
-              hint: "Ex. https://formspree.io/f/xxxxxxx. Sans cette adresse, le formulaire ouvre la messagerie du visiteur." }
+              - { name: url, label: "Adresse complète (https://…), ou l'adresse e-mail pour E-mail", widget: string }
+          - { name: email, label: Adresse e-mail de contact, widget: string, required: false, hint: "Affichée sur la page Contact." }
+          - { name: portfolio_pdf, label: Portfolio PDF, widget: file, required: false,
+              hint: "Fichier .pdf : une icône « PDF » s'ajoute aux réseaux et l'ouvre dans le navigateur." }
           - { name: copyright, label: Mention en bas de la colonne, widget: string, required: false }

@@ -11,16 +11,23 @@
       "texte": ""
     },
     {
-      "titre": "Props Cane",
-      "sous_titre": "Halloween Costume 2025",
-      "photo": "/images/uploads/costume-vampire-props-06.webp",
+      "titre": "Mushroom Hats",
+      "sous_titre": "Halloween Costume 2023",
+      "photo": "/images/uploads/costume-mushroom-hats-20.webp",
       "photos": [],
       "texte": ""
     },
     {
-      "titre": "Props",
-      "sous_titre": "Halloween Costume 2024",
-      "photo": "/images/uploads/costume-hel-02.webp",
+      "titre": "Mushroom Hats",
+      "sous_titre": "Halloween Costume 2023",
+      "photo": "/images/uploads/costume-mushroom-hats-01.webp",
+      "photos": [],
+      "texte": ""
+    },
+    {
+      "titre": "Hubcap 57",
+      "sous_titre": "Exhibition 2021",
+      "photo": "/images/uploads/hubcap-57.webp",
       "photos": [],
       "texte": ""
     },
@@ -32,16 +39,9 @@
       "texte": ""
     },
     {
-      "titre": "Mushroom Hats",
-      "sous_titre": "Halloween Costume 2023",
-      "photo": "/images/uploads/costume-mushroom-hats-07.webp",
-      "photos": [],
-      "texte": ""
-    },
-    {
-      "titre": "Hubcaps 81",
+      "titre": "Hubcap 73",
       "sous_titre": "Exhibition 2024",
-      "photo": "/images/uploads/hubcap-81.webp",
+      "photo": "/images/uploads/hubcap-73.webp",
       "photos": [],
       "texte": ""
     },
@@ -53,9 +53,37 @@
       "texte": ""
     },
     {
-      "titre": "Cultist Mask",
-      "sous_titre": "Halloween Costume 2024 (inspiration: creadoresasueldo)",
-      "photo": "/images/uploads/costume-cultist-01.webp",
+      "titre": "Biblical Angel",
+      "sous_titre": "Halloween Costume 2025",
+      "photo": "/images/uploads/costume-biblical-angel-18.webp",
+      "photos": [],
+      "texte": ""
+    },
+    {
+      "titre": "Mushroom Hats",
+      "sous_titre": "Halloween Costume 2023",
+      "photo": "/images/uploads/costume-mushroom-hats-07.webp",
+      "photos": [],
+      "texte": ""
+    },
+    {
+      "titre": "Biblical Angel",
+      "sous_titre": "Halloween Costume 2025",
+      "photo": "/images/uploads/costume-biblical-angel-29.webp",
+      "photos": [],
+      "texte": ""
+    },
+    {
+      "titre": "Hubcap 93",
+      "sous_titre": "",
+      "photo": "/images/uploads/hubcap-93.webp",
+      "photos": [],
+      "texte": ""
+    },
+    {
+      "titre": "Radioactive Centipede",
+      "sous_titre": "DnD Monster 2025",
+      "photo": "/images/uploads/misc-centipede-14.webp",
       "photos": [],
       "texte": ""
     },
@@ -67,44 +95,16 @@
       "texte": ""
     },
     {
-      "titre": "Vampire, props",
-      "sous_titre": "Halloween Costume 2025",
-      "photo": "/images/uploads/costume-vampire-props-01.webp",
+      "titre": "Mushroom Hats",
+      "sous_titre": "Halloween Costume 2023",
+      "photo": "/images/uploads/costume-mushroom-hats-08.webp",
       "photos": [],
       "texte": ""
     },
     {
-      "titre": "Hubcaps 73",
+      "titre": "Hubcap 81",
       "sous_titre": "Exhibition 2024",
-      "photo": "/images/uploads/hubcap-73.webp",
-      "photos": [],
-      "texte": ""
-    },
-    {
-      "titre": "Pumpkins Crochet",
-      "sous_titre": "Fall 2023",
-      "photo": "/images/uploads/misc-pumpkins-01.webp",
-      "photos": [],
-      "texte": ""
-    },
-    {
-      "titre": "Hubcaps 57",
-      "sous_titre": "Exhibition 2021",
-      "photo": "/images/uploads/hubcap-57.webp",
-      "photos": [],
-      "texte": ""
-    },
-    {
-      "titre": "Biblical Angel",
-      "sous_titre": "Halloween Costume 2025",
-      "photo": "/images/uploads/costume-biblical-angel-18.webp",
-      "photos": [],
-      "texte": ""
-    },
-    {
-      "titre": "Radioactive Centipede",
-      "sous_titre": "DnD Monster 2025",
-      "photo": "/images/uploads/misc-centipede-01.webp",
+      "photo": "/images/uploads/hubcap-81.webp",
       "photos": [],
       "texte": ""
     }
