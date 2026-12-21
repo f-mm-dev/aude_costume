@@ -98,7 +98,7 @@ collections:
           - { name: dessins, label: Dessins à côté du nom, widget: image, multiple: true, required: false,
               hint: "Un de ces dessins est tiré au hasard à chaque page. Images détourées (fond transparent, .webp ou .png)." }
           - { name: police_nom, label: Police du nom (facultatif), widget: file, required: false,
-              hint: "Fichier .woff2, .woff, .otf ou .ttf pour remplacer la police du nom. Sans fichier, le nom s’affiche en Gloock." }
+              hint: "Fichier .woff2, .woff, .otf ou .ttf pour remplacer la police du nom. Sans fichier, le nom s’affiche en Questrial." }
           - { name: couleur_fond, label: Couleur du fond, widget: color, default: "#ffffff" }
           - { name: couleur_colonne, label: Couleur de la colonne, widget: color, default: "#ffffff" }
           - { name: couleur_texte, label: Couleur du texte, widget: color, default: "#3f3747" }

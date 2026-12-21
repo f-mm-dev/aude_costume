@@ -11,8 +11,8 @@
   --trait: color-mix(in srgb, var(--texte) 14%, transparent);
   --texte-doux: color-mix(in srgb, var(--texte) 70%, transparent);
   --voile: color-mix(in srgb, var(--texte) 6%, var(--fond));
-  /* Gloock pour le nom (ou la police envoyée dans l'admin), Questrial pour tout le reste. */
-  --nom: "Police du nom", "Gloock", "Questrial", sans-serif;
+  /* Questrial partout, nom compris (sauf police envoyée dans l’admin). */
+  --nom: "Police du nom", "Questrial", sans-serif;
   --courant: "Questrial", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --colonne-l: 270px;
   --marge: clamp(16px, 3.2vw, 44px);

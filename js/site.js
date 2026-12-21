@@ -205,7 +205,7 @@
       meta.content = `${r.nom_site} — ${r.slogan}`;
       document.head.append(meta);
     }
-    // Font of the name: Gloock, unless another font file is uploaded from the admin. Everything else is Questrial.
+    // Font of the name: Questrial, unless another font file is uploaded from the admin. Everything else is Questrial too.
     if (r.police_nom && window.FontFace) {
       try {
         const police = new FontFace('Police du nom', `url("${media(r.police_nom)}")`);
