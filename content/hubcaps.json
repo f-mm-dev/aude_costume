@@ -4,10 +4,19 @@
   "mise_en_page": "mosaique",
   "projets": [
     {
+      "titre": "Hubcap 101",
+      "sous_titre": "",
+      "photo": "/images/uploads/numero_101.webp",
+      "photos": [],
+      "photos_fabrication": [],
+      "texte": ""
+    },
+    {
       "titre": "Hubcap 99",
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-99.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -15,6 +24,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-97.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -22,6 +32,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-95.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -29,6 +40,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-93.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -36,6 +48,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-91.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -43,6 +56,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-89.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -50,6 +64,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-87.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -57,6 +72,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-85.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -64,6 +80,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-83.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -71,6 +88,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-81.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -78,6 +96,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-79.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -85,6 +104,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-77.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -92,6 +112,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-75.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -99,6 +120,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-73.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -106,6 +128,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-71.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -113,6 +136,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-69.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -120,6 +144,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-67.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -127,6 +152,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-65.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -134,6 +160,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-63.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -141,6 +168,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-61.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -148,6 +176,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-59.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -155,6 +184,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-57.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -162,6 +192,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-55.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -169,6 +200,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-53.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -176,6 +208,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-51.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -183,6 +216,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-49.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -190,6 +224,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-47.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -197,6 +232,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-45.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -204,6 +240,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-43.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -211,6 +248,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-41.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -218,6 +256,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-39.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -225,6 +264,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-37.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -232,6 +272,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-35.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -239,6 +280,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-33.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -246,6 +288,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-31.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -253,6 +296,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-29.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -260,6 +304,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-27.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -267,6 +312,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-25.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -274,6 +320,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-23.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -281,6 +328,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-21.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -288,6 +336,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-19.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -295,6 +344,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-17.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -302,6 +352,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-15.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -309,6 +360,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-13.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -316,6 +368,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-fern.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -323,6 +376,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-2021.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -330,6 +384,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-07.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -337,6 +392,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-05.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -344,6 +400,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-03.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -351,6 +408,7 @@
       "sous_titre": "",
       "photo": "/images/uploads/hubcap-01.webp",
       "photos": [],
+      "photos_fabrication": [],
       "texte": ""
     },
     {
@@ -363,6 +421,7 @@
         "/images/uploads/hubcaps-exhibition-03.webp",
         "/images/uploads/hubcaps-exhibition-04.webp"
       ],
+      "photos_fabrication": [],
       "texte": ""
     }
   ]
