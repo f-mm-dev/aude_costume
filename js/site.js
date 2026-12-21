@@ -153,6 +153,11 @@
     const dessin = choix[Math.floor(Math.random() * choix.length)];
     try { if (dessin) localStorage.setItem('dessin', dessin); } catch (e) { /* storage blocked */ }
     const lignes = String(r.nom_site || '').trim().split(/\s+/);
+    // The handle links to the Instagram page given in the networks, if there is one.
+    const insta = ((r.reseaux || []).find((l) => l.reseau === 'instagram' && l.url) || {}).url;
+    const pseudo = !r.pseudo ? '' : insta
+      ? `<p class="pseudo"><a href="${esc(insta)}" target="_blank" rel="noopener">${esc(r.pseudo)}</a></p>`
+      : `<p class="pseudo">${esc(r.pseudo)}</p>`;
     $('#colonne').innerHTML = `
       <div class="colonne__tete">
         <a class="marque" href="index.html" aria-label="${esc(r.nom_site)}">
@@ -165,7 +170,7 @@
         </button>
       </div>
       ${r.slogan ? `<p class="metier">${esc(r.slogan)}</p>` : ''}
-      ${r.pseudo ? `<p class="pseudo">${esc(r.pseudo)}</p>` : ''}
+      ${pseudo}
       <nav id="menu" class="colonne__menu" aria-label="Main">
         ${menu.map((e) => `<a href="${FICHIERS[e.page]}"${e.page === page ? ' aria-current="page"' : ''}>${esc(e.libelle)}</a>`).join('')}
       </nav>
