@@ -153,10 +153,11 @@
     const dessin = choix[Math.floor(Math.random() * choix.length)];
     try { if (dessin) localStorage.setItem('dessin', dessin); } catch (e) { /* storage blocked */ }
     const lignes = String(r.nom_site || '').trim().split(/\s+/);
-    // The handle links to the Instagram page given in the networks, if there is one.
+    // The handle links to "Lien du pseudo" from the admin, else to the Instagram page of the networks.
     const insta = ((r.reseaux || []).find((l) => l.reseau === 'instagram' && l.url) || {}).url;
-    const pseudo = !r.pseudo ? '' : insta
-      ? `<p class="pseudo"><a href="${esc(insta)}" target="_blank" rel="noopener">${esc(r.pseudo)}</a></p>`
+    const lienPseudo = String(r.pseudo_lien || '').trim() || insta;
+    const pseudo = !r.pseudo ? '' : lienPseudo
+      ? `<p class="pseudo"><a href="${esc(lienPseudo)}" target="_blank" rel="noopener">${esc(r.pseudo)}</a></p>`
       : `<p class="pseudo">${esc(r.pseudo)}</p>`;
     $('#colonne').innerHTML = `
       <div class="colonne__tete">

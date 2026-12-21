@@ -94,7 +94,9 @@ collections:
         fields:
           - { name: nom_site, label: Nom affiché en haut de la colonne, widget: string, hint: "Chaque mot va sur sa propre ligne." }
           - { name: slogan, label: Métier (sous le nom), widget: string, required: false, hint: "Ex. Prop & Costume Maker | 3D Artist" }
-          - { name: pseudo, label: Pseudo (sous le métier), widget: string, required: false, hint: "Ex. @Audyssey_Craft" }
+          - { name: pseudo, label: Pseudo (sous le métier), widget: string, required: false, hint: "Ex. @Audyssey_Craft. Il devient cliquable avec le lien ci-dessous." }
+          - { name: pseudo_lien, label: Lien du pseudo (facultatif), widget: string, required: false,
+              hint: "Adresse complète ouverte au clic sur le pseudo, ex. https://www.instagram.com/audyssey_craft/. Vide : l’adresse Instagram des réseaux sociaux est utilisée ; sans Instagram, le pseudo reste un simple texte." }
           - { name: dessins, label: Dessins à côté du nom, widget: image, multiple: true, required: false,
               hint: "Un de ces dessins est tiré au hasard à chaque page. Images détourées (fond transparent, .webp ou .png)." }
           - { name: police_nom, label: Police du nom (facultatif), widget: file, required: false,
