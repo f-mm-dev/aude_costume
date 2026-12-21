@@ -153,24 +153,30 @@
     const dessin = choix[Math.floor(Math.random() * choix.length)];
     try { if (dessin) localStorage.setItem('dessin', dessin); } catch (e) { /* storage blocked */ }
     const lignes = String(r.nom_site || '').trim().split(/\s+/);
-    // The handle links to "Lien du pseudo" from the admin, else to the Instagram page of the networks.
+    // Name, job and handle: each can be made a link from the admin ("… cliquable" + "Lien du …").
+    // An http(s) address opens in a new tab; a page of the site (about.html) opens in place.
     const insta = ((r.reseaux || []).find((l) => l.reseau === 'instagram' && l.url) || {}).url;
-    const lienPseudo = String(r.pseudo_lien || '').trim() || insta;
-    const pseudo = !r.pseudo ? '' : lienPseudo
-      ? `<p class="pseudo"><a href="${esc(lienPseudo)}" target="_blank" rel="noopener">${esc(r.pseudo)}</a></p>`
-      : `<p class="pseudo">${esc(r.pseudo)}</p>`;
+    const lienDe = (cliquable, lien, parDefaut) => (cliquable ? String(lien || '').trim() || parDefaut || '' : '');
+    const ouvre = (url) => (/^https?:/i.test(url) ? ' target="_blank" rel="noopener"' : '');
+    const ligne = (classe, texte, url) => (!texte ? '' : url
+      ? `<p class="${classe}"><a href="${esc(url)}"${ouvre(url)}>${esc(texte)}</a></p>`
+      : `<p class="${classe}">${esc(texte)}</p>`);
+    const lienNom = lienDe(r.nom_cliquable !== false, r.nom_lien, 'index.html');
+    const metier = ligne('metier', r.slogan, lienDe(r.slogan_cliquable === true, r.slogan_lien));
+    const pseudo = ligne('pseudo', r.pseudo, lienDe(r.pseudo_cliquable !== false, r.pseudo_lien, insta));
+    const nom = lignes.map((l) => `<span>${esc(l)}</span>`).join('');
     $('#colonne').innerHTML = `
       <div class="colonne__tete">
-        <a class="marque" href="index.html" aria-label="${esc(r.nom_site)}">
-          ${lignes.map((l) => `<span>${esc(l)}</span>`).join('')}
-        </a>
+        ${lienNom
+          ? `<a class="marque" href="${esc(lienNom)}"${ouvre(lienNom)} aria-label="${esc(r.nom_site)}">${nom}</a>`
+          : `<div class="marque">${nom}</div>`}
         ${dessin ? `<img class="dessin" src="${esc(media(dessin))}" alt="">` : ''}
         <button type="button" class="burger" aria-expanded="false" aria-controls="menu">
           <span class="burger__traits" aria-hidden="true"></span>
           <span class="sr">Menu</span>
         </button>
       </div>
-      ${r.slogan ? `<p class="metier">${esc(r.slogan)}</p>` : ''}
+      ${metier}
       ${pseudo}
       <nav id="menu" class="colonne__menu" aria-label="Main">
         ${menu.map((e) => `<a href="${FICHIERS[e.page]}"${e.page === page ? ' aria-current="page"' : ''}>${esc(e.libelle)}</a>`).join('')}

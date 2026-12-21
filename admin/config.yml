@@ -93,10 +93,17 @@ collections:
         file: content/reglages.json
         fields:
           - { name: nom_site, label: Nom affiché en haut de la colonne, widget: string, hint: "Chaque mot va sur sa propre ligne." }
+          - { name: nom_cliquable, label: Nom cliquable, widget: boolean, default: true, required: false, hint: "Activé : le texte devient un lien vers l’adresse ci-dessous." }
+          - { name: nom_lien, label: Lien du nom (si cliquable), widget: string, required: false,
+              hint: "Adresse complète (https://…) ou page du site (ex. about.html). Vide : la page d’accueil." }
           - { name: slogan, label: Métier (sous le nom), widget: string, required: false, hint: "Ex. Prop & Costume Maker | 3D Artist" }
-          - { name: pseudo, label: Pseudo (sous le métier), widget: string, required: false, hint: "Ex. @Audyssey_Craft. Il devient cliquable avec le lien ci-dessous." }
-          - { name: pseudo_lien, label: Lien du pseudo (facultatif), widget: string, required: false,
-              hint: "Adresse complète ouverte au clic sur le pseudo, ex. https://www.instagram.com/audyssey_craft/. Vide : l’adresse Instagram des réseaux sociaux est utilisée ; sans Instagram, le pseudo reste un simple texte." }
+          - { name: slogan_cliquable, label: Métier cliquable, widget: boolean, default: false, required: false, hint: "Activé : le texte devient un lien vers l’adresse ci-dessous." }
+          - { name: slogan_lien, label: Lien du métier (si cliquable), widget: string, required: false,
+              hint: "Adresse complète (https://…) ou page du site (ex. about.html). Vide : le texte reste non cliquable." }
+          - { name: pseudo, label: Pseudo (sous le métier), widget: string, required: false, hint: "Ex. @Audyssey_Craft" }
+          - { name: pseudo_cliquable, label: Pseudo cliquable, widget: boolean, default: true, required: false, hint: "Activé : le texte devient un lien vers l’adresse ci-dessous." }
+          - { name: pseudo_lien, label: Lien du pseudo (si cliquable), widget: string, required: false,
+              hint: "Adresse complète (https://…) ou page du site (ex. about.html). Vide : l’adresse Instagram des réseaux sociaux." }
           - { name: dessins, label: Dessins à côté du nom, widget: image, multiple: true, required: false,
               hint: "Un de ces dessins est tiré au hasard à chaque page. Images détourées (fond transparent, .webp ou .png)." }
           - { name: police_nom, label: Police du nom (facultatif), widget: file, required: false,

@@ -1,7 +1,12 @@
 {
   "nom_site": "Aude-Albane MARC-MARTIN",
+  "nom_cliquable": true,
+  "nom_lien": "",
   "slogan": "Prop & Costume Maker | 3D Artist",
+  "slogan_cliquable": false,
+  "slogan_lien": "",
   "pseudo": "@Audyssey_Craft",
+  "pseudo_cliquable": true,
   "pseudo_lien": "https://www.instagram.com/audyssey_craft/",
   "dessins": [
     "/images/uploads/dessin-baies.webp",

@@ -69,8 +69,8 @@ button { font: inherit; color: inherit; }
 .dessin { flex: none; width: 62px; height: auto; max-height: 78px; object-fit: contain; }
 .metier { margin: 14px 0 0; font-size: .9rem; line-height: 1.4; }
 .pseudo { margin: 2px 0 0; color: var(--texte-doux); font-size: .9rem; }
-.pseudo a { color: inherit; text-decoration: none; }
-.pseudo a:hover, .pseudo a:focus-visible { color: var(--accent); text-decoration: underline; }
+.metier a, .pseudo a { color: inherit; text-decoration: none; }
+.metier a:hover, .metier a:focus-visible, .pseudo a:hover, .pseudo a:focus-visible { color: var(--accent); text-decoration: underline; }
 
 .colonne__menu { margin-top: 34px; display: flex; flex-direction: column; gap: 2px; }
 .colonne__menu a {
