@@ -11,8 +11,8 @@
   --trait: color-mix(in srgb, var(--texte) 14%, transparent);
   --texte-doux: color-mix(in srgb, var(--texte) 70%, transparent);
   --voile: color-mix(in srgb, var(--texte) 6%, var(--fond));
-  /* Bowlby One SC pour le nom (ou la police envoyée dans l'admin), Questrial pour tout le reste. */
-  --nom: "Police du nom", "Bowlby One SC", "Questrial", sans-serif;
+  /* Gloock pour le nom (ou la police envoyée dans l'admin), Questrial pour tout le reste. */
+  --nom: "Police du nom", "Gloock", "Questrial", sans-serif;
   --courant: "Questrial", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --colonne-l: 270px;
   --marge: clamp(16px, 3.2vw, 44px);
@@ -63,8 +63,7 @@ button { font: inherit; color: inherit; }
 .colonne__tete { display: flex; align-items: center; gap: 8px; }
 .marque {
   flex: 1 1 auto; min-width: 0; display: block; color: var(--texte); text-decoration: none;
-  font-family: var(--nom); font-weight: 400; font-size: 1.05rem; line-height: 1.12; white-space: nowrap;
-  text-transform: uppercase; letter-spacing: .01em;
+  font-family: var(--nom); font-weight: 400; font-size: 1.2rem; line-height: 1.15; white-space: nowrap;
 }
 .marque span { display: block; }
 .dessin { flex: none; width: 62px; height: auto; max-height: 78px; object-fit: contain; }
@@ -319,7 +318,7 @@ html.article-ouvert .colonne__contexte:not(:empty) + .copyright { margin-top: 0;
     padding: 18px var(--marge) 18px; box-shadow: 0 1px 0 var(--trait);
   }
   .colonne__tete { gap: 12px; }
-  .marque { font-size: 1.22rem; }
+  .marque { font-size: 1.32rem; }
   .dessin { width: 54px; max-height: 64px; }
   .burger { display: block; }
   .metier { margin-top: 10px; font-size: .86rem; }

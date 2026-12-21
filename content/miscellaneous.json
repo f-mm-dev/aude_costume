@@ -45,8 +45,10 @@
     {
       "titre": "Cat Cabinet",
       "sous_titre": "Woodworking 2026",
-      "photo": "/images/uploads/misc-cat-cabinet-01.webp",
+      "photo": "/images/uploads/misc-cat-cabinet-08.webp",
       "photos": [
+        "/images/uploads/misc-cat-cabinet-09.webp",
+        "/images/uploads/misc-cat-cabinet-01.webp",
         "/images/uploads/misc-cat-cabinet-02.webp",
         "/images/uploads/misc-cat-cabinet-03.webp",
         "/images/uploads/misc-cat-cabinet-04.webp",
