@@ -59,6 +59,10 @@
     }
   ],
   "email": "a.marcmartin@gmail.com",
+  "email_cliquable": true,
+  "email_lien": "",
   "portfolio_pdf": "/images/uploads/PortfolioAAMM.pdf",
-  "copyright": "Aude-Albane Marc-Martin © 2026"
+  "copyright": "Aude-Albane Marc-Martin © 2026",
+  "copyright_cliquable": false,
+  "copyright_lien": ""
 }

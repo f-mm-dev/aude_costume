@@ -34,6 +34,17 @@
   const esc = (v) =>
     String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+  // "Cliquable" switches of the admin: field `x` becomes a link to `x_lien` when `x_cliquable` is on.
+  // An http(s) address opens in a new tab; a page of the site (about.html) or a mailto: opens in place.
+  const ouvre = (url) => (/^https?:/i.test(url) ? ' target="_blank" rel="noopener"' : '');
+  const lienChamp = (o, cle, { actif = false, parDefaut = '' } = {}) => {
+    const coche = o[`${cle}_cliquable`];
+    if (!(coche === undefined ? actif : coche === true)) return '';
+    return String(o[`${cle}_lien`] || '').trim() || parDefaut || '';
+  };
+  const enLien = (html, url, classe = 'lien-champ') =>
+    (url ? `<a${classe ? ` class="${classe}"` : ''} href="${esc(url)}"${ouvre(url)}>${html}</a>` : html);
+
   // Paths stay relative so the site also works in a sub-folder (GitHub Pages).
   const media = (chemin) => {
     if (!chemin) return '';
@@ -153,17 +164,13 @@
     const dessin = choix[Math.floor(Math.random() * choix.length)];
     try { if (dessin) localStorage.setItem('dessin', dessin); } catch (e) { /* storage blocked */ }
     const lignes = String(r.nom_site || '').trim().split(/\s+/);
-    // Name, job and handle: each can be made a link from the admin ("… cliquable" + "Lien du …").
-    // An http(s) address opens in a new tab; a page of the site (about.html) opens in place.
+    // Name, job, handle and copyright: each can be made a link from the admin.
     const insta = ((r.reseaux || []).find((l) => l.reseau === 'instagram' && l.url) || {}).url;
-    const lienDe = (cliquable, lien, parDefaut) => (cliquable ? String(lien || '').trim() || parDefaut || '' : '');
-    const ouvre = (url) => (/^https?:/i.test(url) ? ' target="_blank" rel="noopener"' : '');
-    const ligne = (classe, texte, url) => (!texte ? '' : url
-      ? `<p class="${classe}"><a href="${esc(url)}"${ouvre(url)}>${esc(texte)}</a></p>`
-      : `<p class="${classe}">${esc(texte)}</p>`);
-    const lienNom = lienDe(r.nom_cliquable !== false, r.nom_lien, 'index.html');
-    const metier = ligne('metier', r.slogan, lienDe(r.slogan_cliquable === true, r.slogan_lien));
-    const pseudo = ligne('pseudo', r.pseudo, lienDe(r.pseudo_cliquable !== false, r.pseudo_lien, insta));
+    const ligne = (classe, texte, url) => (texte ? `<p class="${classe}">${enLien(esc(texte), url)}</p>` : '');
+    const lienNom = lienChamp(r, 'nom', { actif: true, parDefaut: 'index.html' });
+    const metier = ligne('metier', r.slogan, lienChamp(r, 'slogan'));
+    const pseudo = ligne('pseudo', r.pseudo, lienChamp(r, 'pseudo', { actif: true, parDefaut: insta }));
+    const copyright = enLien(esc(r.copyright || ''), r.copyright ? lienChamp(r, 'copyright') : '');
     const nom = lignes.map((l) => `<span>${esc(l)}</span>`).join('');
     $('#colonne').innerHTML = `
       <div class="colonne__tete">
@@ -184,10 +191,10 @@
       ${liensReseaux(r)}
       <div id="intro-colonne" class="colonne__intro texte" hidden></div>
       <div id="contexte" class="colonne__contexte"></div>
-      <p class="copyright">${esc(r.copyright || '')}</p>`;
+      <p class="copyright">${copyright}</p>`;
 
     // Small screens: the column becomes a banner, the copyright closes the page.
-    if (r.copyright) $('#pied').innerHTML = `<p class="copyright">${esc(r.copyright)}</p>`;
+    if (r.copyright) $('#pied').innerHTML = `<p class="copyright">${copyright}</p>`;
 
     const burger = $('.burger');
     const ouvrirMenu = (ouvert) => {
@@ -395,10 +402,11 @@
     // Details shown at the bottom of the column (and under the photo on a phone).
     const details = (pi) => {
       const p = projets[pi];
-      const titre = `<p class="contexte__titre">${esc(p.titre)}</p>${p.sous_titre ? `<p class="contexte__sous">${esc(p.sous_titre)}</p>` : ''}`;
+      const lienTitre = lienChamp(p, 'titre');
+      const titre = `<p class="contexte__titre">${enLien(esc(p.titre), lienTitre)}</p>${p.sous_titre ? `<p class="contexte__sous">${enLien(esc(p.sous_titre), lienChamp(p, 'sous_titre'))}</p>` : ''}`;
       if (page === 'hubcaps') {
         const n = numero(p.titre);
-        return n ? `<p class="contexte__numero">NUMERO ${esc(n)}</p>` : titre;
+        return n ? `<p class="contexte__numero">${enLien(`NUMERO ${esc(n)}`, lienTitre)}</p>` : titre;
       }
       if (simple) {
         const lien = lienProjet ? lienProjet(p) : '';
@@ -435,8 +443,8 @@
         if (contexte) contexte.innerHTML = html;
         if (!simple) {
           zoneTexte.innerHTML = `
-            ${p.sous_titre ? `<p class="surtitre">${esc(p.sous_titre)}</p>` : ''}
-            <h2>${esc(p.titre)}</h2>
+            ${p.sous_titre ? `<p class="surtitre">${enLien(esc(p.sous_titre), lienChamp(p, 'sous_titre'))}</p>` : ''}
+            <h2>${enLien(esc(p.titre), lienChamp(p, 'titre'))}</h2>
             ${p.texte ? `<div class="texte">${md(p.texte)}</div>` : ''}
             <p class="article__compteur"></p>
             ${autres(pi)}`;
@@ -603,7 +611,7 @@
             : ''
         }
         <div class="about__texte">
-          <h1>${esc(a.titre || 'About')}</h1>
+          <h1>${enLien(esc(a.titre || 'About'), lienChamp(a, 'titre'))}</h1>
           <div class="texte">${md(a.texte)}</div>
         </div>
       </section>`;
@@ -613,9 +621,9 @@
   const afficherContact = (c, r) => {
     $('#contenu').innerHTML = `
       <section class="page page--contact">
-        <h1>${esc(c.titre || 'Contact')}</h1>
+        <h1>${enLien(esc(c.titre || 'Contact'), lienChamp(c, 'titre'))}</h1>
         <div class="texte">${md(c.texte)}</div>
-        ${r.email ? `<p class="contact__email"><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></p>` : ''}
+        ${r.email ? `<p class="contact__email">${enLien(esc(r.email), lienChamp(r, 'email', { actif: true, parDefaut: `mailto:${r.email}` }), '')}</p>` : ''}
         ${liensReseaux({ reseaux: r.reseaux, portfolio_pdf: r.portfolio_pdf })}
       </section>`;
   };

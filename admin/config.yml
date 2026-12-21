@@ -55,7 +55,13 @@ collections:
             hint: "L'ordre de cette liste est l'ordre d'affichage sur le site. Glissez un projet pour le déplacer."
             fields:
               - { name: titre, label: Titre, widget: string }
+              - { name: titre_cliquable, label: Titre cliquable, widget: boolean, default: false, required: false, hint: "Activé : le texte devient un lien vers l’adresse ci-dessous." }
+              - { name: titre_lien, label: Lien du titre (si cliquable), widget: string, required: false,
+                  hint: "Adresse complète (https://…) ou page du site (ex. about.html). Vide : le titre reste non cliquable." }
               - { name: sous_titre, label: Sous-titre, widget: string, required: false, hint: "Ex. Halloween Costume 2025" }
+              - { name: sous_titre_cliquable, label: Sous-titre cliquable, widget: boolean, default: false, required: false, hint: "Activé : le texte devient un lien vers l’adresse ci-dessous." }
+              - { name: sous_titre_lien, label: Lien du sous-titre (si cliquable), widget: string, required: false,
+                  hint: "Adresse complète (https://…) ou page du site (ex. about.html). Vide : le sous-titre reste non cliquable." }
               - { name: photo, label: "Photo principale (vignette)", widget: image }
               - { name: photos, label: Autres photos du projet fini, widget: image, multiple: true, required: false,
                   hint: "Si le projet a plusieurs photos, elles s'affichent toutes ensemble comme un petit article." }
@@ -72,6 +78,9 @@ collections:
         file: content/about.json
         fields:
           - { name: titre, label: Titre, widget: string, default: About }
+          - { name: titre_cliquable, label: Titre cliquable, widget: boolean, default: false, required: false, hint: "Activé : le texte devient un lien vers l’adresse ci-dessous." }
+          - { name: titre_lien, label: Lien du titre (si cliquable), widget: string, required: false,
+              hint: "Adresse complète (https://…) ou page du site (ex. about.html). Vide : le titre reste non cliquable." }
           - { name: texte, label: Texte, widget: markdown,
               buttons: [bold, italic, link, heading-two, heading-three, quote, bulleted-list, numbered-list], editor_components: [] }
           - { name: photos, label: Photos, widget: image, multiple: true, required: false }
@@ -81,6 +90,9 @@ collections:
         file: content/contact.json
         fields:
           - { name: titre, label: Titre, widget: string, default: Contact }
+          - { name: titre_cliquable, label: Titre cliquable, widget: boolean, default: false, required: false, hint: "Activé : le texte devient un lien vers l’adresse ci-dessous." }
+          - { name: titre_lien, label: Lien du titre (si cliquable), widget: string, required: false,
+              hint: "Adresse complète (https://…) ou page du site (ex. about.html). Vide : le titre reste non cliquable." }
           - { name: texte, label: Texte d'accroche, widget: markdown, required: false, buttons: [bold, italic, link], editor_components: [],
               hint: "L'e-mail et les réseaux sociaux se règlent dans « Réglages du site »." }
 
@@ -152,6 +164,12 @@ collections:
                   - { label: Autre lien, value: lien }
               - { name: url, label: "Adresse complète (https://…), ou l'adresse e-mail pour E-mail", widget: string }
           - { name: email, label: Adresse e-mail de contact, widget: string, required: false, hint: "Affichée sur la page Contact." }
+          - { name: email_cliquable, label: E-mail cliquable, widget: boolean, default: true, required: false, hint: "Activé : le texte devient un lien vers l’adresse ci-dessous." }
+          - { name: email_lien, label: Lien de l’e-mail (si cliquable), widget: string, required: false,
+              hint: "Adresse complète (https://…) ou page du site (ex. about.html). Vide : ouvre la messagerie vers cette adresse (mailto:)." }
           - { name: portfolio_pdf, label: Portfolio PDF, widget: file, required: false,
               hint: "Fichier .pdf (ex. PortfolioAAMM.pdf) : une icône « PDF » s'ajoute à côté des réseaux et télécharge le fichier." }
           - { name: copyright, label: Mention en bas de la colonne, widget: string, required: false }
+          - { name: copyright_cliquable, label: Mention cliquable, widget: boolean, default: false, required: false, hint: "Activé : le texte devient un lien vers l’adresse ci-dessous." }
+          - { name: copyright_lien, label: Lien de la mention (si cliquable), widget: string, required: false,
+              hint: "Adresse complète (https://…) ou page du site (ex. about.html). Vide : la mention reste non cliquable." }
