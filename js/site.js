@@ -42,6 +42,11 @@
     if (!(coche === undefined ? actif : coche === true)) return '';
     return String(o[`${cle}_lien`] || '').trim() || parDefaut || '';
   };
+  // "Lignes supplémentaires" lists of the admin (+ button): each line has a text, a switch and a link.
+  const lignesLibres = (liste, classe) => (Array.isArray(liste) ? liste : [])
+    .filter((l) => l && String(l.texte || '').trim())
+    .map((l) => `<p class="${classe}">${enLien(esc(l.texte), l.cliquable === true ? String(l.lien || '').trim() : '')}</p>`)
+    .join('');
   const enLien = (html, url, classe = 'lien-champ') =>
     (url ? `<a${classe ? ` class="${classe}"` : ''} href="${esc(url)}"${ouvre(url)}>${html}</a>` : html);
 
@@ -185,6 +190,7 @@
       </div>
       ${metier}
       ${pseudo}
+      ${lignesLibres(r.lignes, 'ligne-colonne')}
       <nav id="menu" class="colonne__menu" aria-label="Main">
         ${menu.map((e) => `<a href="${FICHIERS[e.page]}"${e.page === page ? ' aria-current="page"' : ''}>${esc(e.libelle)}</a>`).join('')}
       </nav>
@@ -624,6 +630,7 @@
         <h1>${enLien(esc(c.titre || 'Contact'), lienChamp(c, 'titre'))}</h1>
         <div class="texte">${md(c.texte)}</div>
         ${r.email ? `<p class="contact__email">${enLien(esc(r.email), lienChamp(r, 'email', { actif: true, parDefaut: `mailto:${r.email}` }), '')}</p>` : ''}
+        ${lignesLibres(c.lignes, 'contact__ligne')}
         ${liensReseaux({ reseaux: r.reseaux, portfolio_pdf: r.portfolio_pdf })}
       </section>`;
   };

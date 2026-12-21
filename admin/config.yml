@@ -95,6 +95,20 @@ collections:
               hint: "Adresse complète (https://…) ou page du site (ex. about.html). Vide : le titre reste non cliquable." }
           - { name: texte, label: Texte d'accroche, widget: markdown, required: false, buttons: [bold, italic, link], editor_components: [],
               hint: "L'e-mail et les réseaux sociaux se règlent dans « Réglages du site »." }
+          - name: lignes
+            label: Lignes supplémentaires (sous l’e-mail)
+            label_singular: ligne
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{titre}} — {{texte}}"
+            hint: "Bouton « + » pour ajouter une ligne sur la page Contact, sous l’adresse e-mail. Glissez pour changer l’ordre."
+            fields:
+              - { name: titre, label: "Titre (repère dans l’admin, non affiché)", widget: string, required: false, hint: "Ex. Téléphone, Atelier, Commandes…" }
+              - { name: texte, label: Texte affiché, widget: string }
+              - { name: cliquable, label: Cliquable, widget: boolean, default: false, required: false, hint: "Activé : le texte devient un lien vers l’adresse ci-dessous." }
+              - { name: lien, label: Lien (si cliquable), widget: string, required: false,
+                  hint: "Adresse complète (https://…), page du site (ex. about.html), mailto:… ou tel:…. Vide : la ligne reste non cliquable." }
 
   - name: reglages
     label: Réglages
@@ -116,6 +130,20 @@ collections:
           - { name: pseudo_cliquable, label: Pseudo cliquable, widget: boolean, default: true, required: false, hint: "Activé : le texte devient un lien vers l’adresse ci-dessous." }
           - { name: pseudo_lien, label: Lien du pseudo (si cliquable), widget: string, required: false,
               hint: "Adresse complète (https://…) ou page du site (ex. about.html). Vide : l’adresse Instagram des réseaux sociaux." }
+          - name: lignes
+            label: Lignes supplémentaires (sous le pseudo)
+            label_singular: ligne
+            widget: list
+            required: false
+            collapsed: true
+            summary: "{{titre}} — {{texte}}"
+            hint: "Bouton « + » pour ajouter une ligne dans la colonne de gauche, sous le pseudo. Glissez pour changer l’ordre."
+            fields:
+              - { name: titre, label: "Titre (repère dans l’admin, non affiché)", widget: string, required: false, hint: "Ex. Téléphone, Atelier, Commandes…" }
+              - { name: texte, label: Texte affiché, widget: string }
+              - { name: cliquable, label: Cliquable, widget: boolean, default: false, required: false, hint: "Activé : le texte devient un lien vers l’adresse ci-dessous." }
+              - { name: lien, label: Lien (si cliquable), widget: string, required: false,
+                  hint: "Adresse complète (https://…), page du site (ex. about.html), mailto:… ou tel:…. Vide : la ligne reste non cliquable." }
           - { name: dessins, label: Dessins à côté du nom, widget: image, multiple: true, required: false,
               hint: "Un de ces dessins est tiré au hasard à chaque page. Images détourées (fond transparent, .webp ou .png)." }
           - { name: police_nom, label: Police du nom (facultatif), widget: file, required: false,
